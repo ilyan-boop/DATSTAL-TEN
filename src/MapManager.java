@@ -81,12 +81,18 @@ public class MapManager {
      */
     public int findLocationIndex(String placeName) {
         String formatted = placeName.trim().replaceAll("\\s+", "_");
+        int comparisons = 0;
         for (int i = 0; i < locationCount; i++) {
+            comparisons++;
             if (locations[i].equalsIgnoreCase(formatted)) {
+                IO.println("Linear search: \"" + placeName.trim() + "\" found at node "
+                        + (i + 1) + " after " + comparisons + " comparison(s).");
                 return i;
             }
         }
-        return -1; // Not found
+        IO.println("Linear search: \"" + placeName.trim() + "\" not found after "
+                + comparisons + " comparison(s).");
+        return -1;
     }
 
     /*
@@ -103,6 +109,12 @@ public class MapManager {
         String[] sortedCopy = new String[locationCount];
         System.arraycopy(locations, 0, sortedCopy, 0, locationCount);
 
+        IO.println("======= LOCATIONS BEFORE SORTING =======");
+        for (int i = 0; i < locationCount; i++) {
+            IO.println((i + 1) + ". " + locations[i]);
+        }
+        IO.println();
+
         for (int i = 0; i < locationCount - 1; i++) {
             for (int j = 0; j < locationCount - i - 1; j++) {
                 if (sortedCopy[j].compareToIgnoreCase(sortedCopy[j +
@@ -114,7 +126,7 @@ public class MapManager {
             }
         }
 
-        IO.println("======= LOCATIONS IN A-Z ORDER =======");
+        IO.println("======= LOCATIONS AFTER SORTING (A-Z) =======");
         for (int i = 0; i < locationCount; i++) {
             IO.println((i + 1) + ". " + sortedCopy[i]);
         }
