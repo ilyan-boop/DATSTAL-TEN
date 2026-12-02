@@ -154,18 +154,37 @@ public class Graph {
 
     public void printGraph(MapManager mapManager) {
         String[] locations = mapManager.getLocations();
-        IO.println("======= MAP GRAPH (ADJACENCY LIST) =======");
+
+        IO.println("======= NODE NUMBERING =======");
         for (int i = 0; i < vertexCount; i++) {
-            String line = locations[i] + " -> ";
+            IO.println((i + 1) + ". " + locations[i]);
+        }
+        IO.println();
+
+        int[][] matrix = new int[vertexCount][vertexCount];
+        for (int i = 0; i < vertexCount; i++) {
             GraphNode current = adjacencyList[i];
             while (current != null) {
-                line = line + locations[current.destination];
-                if (current.next != null) {
-                    line = line + ", ";
-                }
+                matrix[i][current.destination] = 1;
                 current = current.next;
             }
-            IO.println(line);
+        }
+
+        IO.println("======= ADJACENCY MATRIX =======");
+        String header = "    ";
+        String divider = "    ";
+        for (int i = 0; i < vertexCount; i++) {
+            header = header + String.format("%3d", i + 1);
+            divider = divider + "---";
+        }
+        IO.println(header);
+        IO.println(divider);
+        for (int i = 0; i < vertexCount; i++) {
+            String row = String.format("%3d|", i + 1);
+            for (int j = 0; j < vertexCount; j++) {
+                row = row + String.format("%3d", matrix[i][j]);
+            }
+            IO.println(row);
         }
     }
 }
