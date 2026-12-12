@@ -85,8 +85,10 @@ public class MapManager {
         for (int i = 0; i < locationCount; i++) {
             comparisons++;
             if (locations[i].equalsIgnoreCase(formatted)) {
-                IO.println("Linear search: \"" + placeName.trim() + "\" found at node "
-                        + (i + 1) + " after " + comparisons + " comparison(s).");
+                IO.println("Linear search: \"" + placeName.trim() +
+                        "\" found at node "
+                        + (i + 1) + " after " + comparisons +
+                        " comparison(s).");
                 return i;
             }
         }

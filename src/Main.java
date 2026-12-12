@@ -35,16 +35,18 @@ void main() {
                 break;
             case 3:
                 if (!mapManager.isLoaded()) {
-                    IO.println("Error: Please load the map file first (Option 1).");
+                    IO.println("Error: Please load the map first.");
                     break;
                 }
 
-                String startPlace = IO.readln("Enter starting place name: ").trim();
+                String startPlace =
+                        IO.readln("Enter starting place name: ").trim();
                 if (startPlace.isEmpty()) {
                     IO.println("Error: Starting place cannot be empty.");
                     break;
                 }
-                String destPlace = IO.readln("Enter destination place name: ").trim();
+                String destPlace =
+                        IO.readln("Enter destination place name: ").trim();
                 if (destPlace.isEmpty()) {
                     IO.println("Error: Destination place cannot be empty.");
                     break;
@@ -56,12 +58,14 @@ void main() {
 
                 // Error handling for wrong place name
                 if (startIdx == -1) {
-                    IO.println("Error: Starting place '" + startPlace + "' does not exist on the map.");
+                    IO.println("Error: Starting place '" + startPlace
+                            + "' does not exist on the map.");
                     mapManager.printValidLocations();
                     break;
                 }
                 if (destIdx == -1) {
-                    IO.println("Error: Destination place '" + destPlace + "' does not exist on the map.");
+                    IO.println("Error: Destination place '" + destPlace
+                            + "' does not exist on the map.");
                     mapManager.printValidLocations();
                     break;
                 }
@@ -74,7 +78,7 @@ void main() {
                 running = false;
                 break;
             default:
-                IO.println("Invalid option. Please select an option from 1 to 4.");
+                IO.println("Invalid option.");
         }
         IO.println();
     }

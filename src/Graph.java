@@ -125,7 +125,9 @@ public class Graph {
         }
 
         if (!found) {
-            IO.println("Error: There is no path between " + locations[startIdx] + " and " + locations[targetIdx] + ".");
+            IO.println("Error: There is no path between "
+                    + locations[startIdx] + " and "
+                    + locations[targetIdx] + ".");
             return;
         }
 
