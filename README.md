@@ -71,7 +71,8 @@ java Main
 Load the map using option 1 before using option 3.
 
 ## What each student contributed
-
+| Student| Contributions |
+|--------|--------------|
 | Cobreros | Build Graph method & Print Graph method |
 | Cordova | Build BFS method % Sort and linear search algorithms |
 | Molinyawe | Array Queue class & Read Map file
