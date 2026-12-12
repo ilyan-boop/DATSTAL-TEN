@@ -68,5 +68,10 @@ java Main
 | 3 | Enter a start and destination to find the shortest path |
 | 4 | Exit |
 
-# Important step
-Load the map (option 1) before using option 3.
+Load the map using option 1 before using option 3.
+
+## What each student contributed
+
+| Cobreros | Build Graph method & Print Graph method |
+| Cordova | Build BFS method % Sort and linear search algorithms |
+| Molinyawe | Array Queue class & Read Map file
